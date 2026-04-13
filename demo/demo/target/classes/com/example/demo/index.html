@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Usuario</title>
+
+```
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        height: 100vh;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        color: white;
+        width: 350px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    }
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 14px;
+        margin-bottom: 25px;
+        opacity: 0.8;
+    }
+
+    button {
+        padding: 15px 25px;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        color: white;
+        background: linear-gradient(45deg, #00c6ff, #0072ff);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    button:hover {
+        transform: scale(1.08);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    #loading {
+        margin-top: 20px;
+        font-size: 14px;
+        opacity: 0.8;
+    }
+
+    #resultado {
+        margin-top: 15px;
+        font-size: 22px;
+        font-weight: bold;
+        color: #00ffcc;
+    }
+
+    footer {
+        margin-top: 25px;
+        font-size: 12px;
+        opacity: 0.6;
+    }
+</style>
+```
+
+</head>
+
+<body>
+
+```
+<div class="card">
+    <h1>👤 Usuario</h1>
+    <p>Haz clic para consultar el usuario desde el backend</p>
+
+    <button onclick="obtenerUsuario()">Obtener Usuario</button>
+
+    <div id="loading"></div>
+    <div id="resultado"></div>
+
+    <footer>Spring Boot + Cache + Proxy 🚀</footer>
+</div>
+
+<script>
+    function obtenerUsuario() {
+        const loading = document.getElementById("loading");
+        const resultado = document.getElementById("resultado");
+
+        loading.innerText = "⏳ Cargando...";
+        resultado.innerText = "";
+
+        fetch("http://localhost:8080/usuario")
+            .then(response => response.text())
+            .then(data => {
+                loading.innerText = "";
+                resultado.innerText = data;
+            })
+            .catch(error => {
+                loading.innerText = "❌ Error al conectar con el servidor";
+                console.error(error);
+            });
+    }
+</script>
+```
+
+</body>
+</html>
